@@ -21,6 +21,9 @@ for opcion in Hobbies:
     print("\n 1.si")
     print("\n 2.no")
     respuesta=input("\n Elegi una opcion ")
+    while respuesta!="1" and respuesta!="2":
+        print("Invalido,seleccionar 1 o 2")
+        respuesta=input(("\n Elegi una opcion "))
     if respuesta=="1":
         for nombre, listaHobbies in Opciones.items():
             if opcion in listaHobbies: 
