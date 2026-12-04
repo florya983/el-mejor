@@ -1,0 +1,14 @@
+
+import unittest
+from unittest.mock import patch
+from funciones import validarRespuesta
+
+class TestElMejor(unittest.TestCase):
+    def test_ingreso_valido(self):
+        with patch("builtins.input", return_value="1"):
+             resultado=validarRespuesta()
+        esperado="1"
+        self.assertEqual(resultado,esperado)
+
+if __name__ == "__main__":
+    unittest.main()
