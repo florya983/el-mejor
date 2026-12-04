@@ -12,6 +12,7 @@ Contadores={
     "Carlos":0
 }
 maximo=0
+lista=set()
 Hobbies=["Ir al cine", "Hacer deporte", "Cocinar","Viajar","Bailar","Leer","Escuchar musica","Nadar"]
 print("Bienvenidos!!!")
 print ("\n Mi nombre es Cupido y elegire a la mejor opcion como posible pareja para vos")
@@ -31,8 +32,10 @@ for opcion in Hobbies:
 for nombre,contador in Contadores.items():
     if contador>maximo:
         maximo=contador
-        maximoNombre=nombre
+        lista={nombre}
+    elif contador==maximo:
+        lista.add(nombre)
 if maximo>0:    
-    print("Cupido te ha flechado!!!,tu mejor opcion es:",maximoNombre)
+    print("Cupido te ha flechado!!!,tu mejor opcion es:",lista)
 else: 
     print("No hay flechazo esta vez")
