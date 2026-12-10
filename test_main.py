@@ -15,6 +15,12 @@ class TestElMejor(unittest.TestCase):
              resultado=validarRespuesta()
         esperado="2"
         self.assertEqual(resultado,esperado)
+
+    def test_ingreso_invalido_numero(self):
+        with patch("builtins.input",side_effect=["5","1"]):
+            resultado=validarRespuesta()
+        esperado="1"
+        self.assertEqual(resultado,esperado)
     
 
 if __name__ == "__main__":
