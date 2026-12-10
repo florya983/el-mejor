@@ -10,5 +10,12 @@ class TestElMejor(unittest.TestCase):
         esperado="1"
         self.assertEqual(resultado,esperado)
 
+     def test_ingreso_valido_dos(self):
+        with patch("builtins.input",return_value="2"):
+             resultado=validarRespuesta()
+        esperado="2"
+        self.assertEqual(resultado,esperado)
+    
+
 if __name__ == "__main__":
     unittest.main()
