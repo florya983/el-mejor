@@ -1,5 +1,6 @@
 
 from funciones import validarRespuesta
+from funciones import calcularMejorOpcion
 
 
 Opciones={
@@ -30,12 +31,7 @@ if __name__ == "__main__":
             for nombre, listaHobbies in Opciones.items():
                 if opcion in listaHobbies: 
                     Contadores[nombre]+=1
-    for nombre,contador in Contadores.items():
-        if contador>maximo:
-            maximo=contador
-            lista={nombre}
-        elif contador==maximo:
-            lista.add(nombre)
+    maximo,lista=calcularMejorOpcion(maximo,Contadores,lista)
     if maximo>0:    
         print("Cupido te ha flechado!!!,tu mejor opcion es:",lista)
     else: 
