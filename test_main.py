@@ -2,6 +2,7 @@
 import unittest
 from unittest.mock import patch
 from funciones import validarRespuesta
+from funciones import calcularMejorOpcion 
 
 class TestElMejor(unittest.TestCase):
     def test_ingreso_valido(self):
@@ -27,7 +28,20 @@ class TestElMejor(unittest.TestCase):
             resultado=validarRespuesta()
         esperado="2"
         self.assertEqual(resultado,esperado)
-    
+
+     def test_resultado_mejor_opcion(self):
+        Contadores={
+             "Sebastian":2,
+             "Raul":3,
+             "Andres":0,
+             "Carlos":0
+        }
+        maximo=0
+        lista=[]
+        resultadoEsperado=(3,["Raul"])
+        resultado=calcularMejorOpcion(maximo,Contadores,lista)
+        self.assertEqual(resultado,resultadoEsperado)
+
 
 if __name__ == "__main__":
     unittest.main()
