@@ -68,6 +68,13 @@ class TestElMejor(unittest.TestCase):
          resultado=calcularMejorOpcion(maximo,Contadores,lista)
          self.assertEqual(resultado,resultadoEsperado)
 
+    def test_diccionario_vacio(self):
+        Contadores={}
+        maximo=0
+        lista=[]
+        resultadoEsperado=(0,[])
+        resultado=calcularMejorOpcion(maximo,Contadores,lista)
+        self.assertEqual(resultado,resultadoEsperado) 
 
 
 
