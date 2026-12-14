@@ -55,6 +55,21 @@ class TestElMejor(unittest.TestCase):
         resultado=calcularMejorOpcion(maximo,Contadores,lista)
         self.assertEqual(resultado,resultadoEsperado)
 
+     def test_sin_resultado(self):
+         Contadores={
+             "Sebastian":0,
+             "Raul":0,
+             "Andres":0,
+             "Carlos":0
+         }
+         maximo=0
+         lista=[]
+         resultadoEsperado=(0,[])
+         resultado=calcularMejorOpcion(maximo,Contadores,lista)
+         self.assertEqual(resultado,resultadoEsperado)
+
+
+
 
 if __name__ == "__main__":
     unittest.main()
