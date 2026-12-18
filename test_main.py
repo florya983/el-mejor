@@ -76,6 +76,19 @@ class TestElMejor(unittest.TestCase):
         resultado=calcularMejorOpcion(maximo,Contadores,lista)
         self.assertEqual(resultado,resultadoEsperado) 
 
+    def test_resultado_tres_coincidencias(self):
+        Contadores={
+             "Sebastian":3,
+             "Raul":3,
+             "Andres":3,
+             "Carlos":2
+        }
+        maximo=0
+        lista=[]
+        resultadoEsperado=(3,["Sebastian","Raul","Andres"])
+        resultado=calcularMejorOpcion(maximo,Contadores,lista)
+        self.assertEqual(resultado,resultadoEsperado)
+
 
 
 if __name__ == "__main__":
