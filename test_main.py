@@ -102,6 +102,14 @@ class TestElMejor(unittest.TestCase):
         resultado=calcularMejorOpcion(maximo,Contadores,lista)
         self.assertEqual(resultado,resultadoEsperado) 
 
+    def test_validacion_respuesta_hombres(self):
+        with patch("builtins.input", side_effect=["omvre","hombres"]):
+            resultado=validarContestacion()
+        esperado="hombres"
+        self.assertEqual(resultado,esperado)
+
+        
+
 
 
 if __name__ == "__main__":
