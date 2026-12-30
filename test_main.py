@@ -113,9 +113,14 @@ class TestElMejor(unittest.TestCase):
             resultado=validarContestacion()
         esperado="mujeres"
         self.assertEqual(resultado,esperado)
-        
 
+    def test_unica_respuesta_valida_hombres(self):
+        with patch("builtins.input", return_value="hombres"):
+            resultado=validarContestacion()
+        esperado="hombres"
+        self.assertEqual(resultado,esperado)  
 
+   
 
 if __name__ == "__main__":
     unittest.main()
